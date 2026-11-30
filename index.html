@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8" />
+   
+
+<link rel="icon" href="fotot/vision-removebg-preview.png" type="image/png">
+ 
+    <title>Vision Printing</title>
+    <link rel="icon" href="C:\Users\User\Downloads\vision-removebg-preview.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair Display:wght@400;500;600;700;900&family=Playfair Display:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+ 
+        :root {
+            --primary-color: #8B0000; 
+            --primary-dark: #660000;  
+            --bg-color-main: #f1efef; 
+            --bg-color-section: #fbf9f9; 
+            --bg-color-header: #c9c8c8; 
+            
+            --text-dark: #222222; 
+            --text-muted: #555555; 
+            --border-color: #dcdcdc; 
+            --shadow-corporate: 0 4px 15px rgba(0, 0, 0, 0.08); 
+            --transition-speed: 0.3s;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { margin: 0; font-family: 'Playfair Display', sans-serif; background: var(--bg-color-main); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; box-sizing: border-box; }
+        *, *::before, *::after { box-sizing: inherit; }
+        a { text-decoration: none; color: var(--primary-color); }
+        a:hover { color: var(--primary-color); font-family: 'Playfair Display'}
+        .container { max-inline-size: 1200px; margin: 0 auto; padding: 0 25px; }
+        /* Animacioni Fillestar i Seksioneve */
+        section { padding: 100px 0; border-block-end: 1px solid var(--border-color); opacity: 0; transform: translateY(30px); transition: opacity 1s ease-out, transform 1s ease-out; }
+        section.visible { opacity: 1; transform: translateY(0); }
+        h2, h3 { font-family: 'Playfair Display', sans-serif; font-weight: 700; color: var(--text-dark); }
+        h2 { font-size: 44px; margin-block-end: 60px; position: relative; text-transform: uppercase; letter-spacing: 1px; text-align: center; }
+        h2 span { color: var(--primary-color); }
+        h2:after { content: ''; position: absolute; inset-inline-start: 50%; inset-block-end: -15px; transform: translateX(-50%); inline-size: 60px; block-size: 3px; background: var(--primary-color); border-radius: 2px; }
+        
+        /* Stili i Përgjithshëm i Butonave (Primar) */
+        .cta-button { 
+            display: inline-block; 
+            background: var(--primary-color); 
+            padding: 12px 30px; 
+            color: white; 
+            font-weight: 600; 
+            border-radius: 3px; 
+            transition: var(--transition-speed); 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            box-shadow: 0 4px 10px rgba(139, 0, 0, 0.2); 
+            border: 2px solid var(--primary-color); 
+            cursor: pointer; 
+            font-size: 15px; 
+            box-sizing: border-box; 
+        }
+        .cta-button:hover { 
+            background: var(--primary-dark); 
+            color: white; 
+            box-shadow: 0 6px 15px rgba(139, 0, 0, 0.35); 
+        }
+        
+        /* Stili Sekondar (Kornizë e Kuqe) */
+        .btn-secondary { 
+            background: transparent; 
+            color: var(--primary-color); 
+            border: 2px solid var(--primary-color); 
+            box-shadow: none; 
+        }
+        .btn-secondary:hover { 
+            background: var(--primary-color); 
+            color: white; 
+        }
+
+        /* Header */
+        header { position: fixed; inset-block-start: 0; inline-size: 100%; background: var(--bg-color-header); box-shadow: var(--shadow-corporate); z-index: 1000; }
+        .header-content-wrapper { max-inline-size: 1400px; margin: 0 auto; padding: 5px 25px; display: flex; justify-content: space-between; align-items: center; }
+        .logo a { 
+            display: flex; 
+            align-items: center; 
+            color: white; 
+        }
+
+        .logo .logo-img { 
+            block-size: 85px; /* Rregulluar për një madhësi më të mirë në header */
+              margin-inline-end: 0cap; 
+          
+        }
+
+        .logo span { 
+            color: rgb(22, 21, 21); 
+            font-size: 20px; 
+            font-weight: 600; 
+ font-family: 'Playfair Display'
+        }
+        nav { display: flex; gap: 20px; align-items: center;  font-family: 'Playfair Display', sans-serif;
+        }
+        nav a { color: rgb(18, 18, 18); border-block-end: 2px solid transparent; padding: 5px 0; font-weight: 300; font-size: 14px; transition: var(--transition-speed); white-space: nowrap; }
+        nav a:hover, nav a.active { color:var(--primary-dark); border-block-end: 2px solid var(--primary-color); }
+        .hamburger { display: none; cursor: pointer; font-size: 32px; color: white; z-index: 1100; padding: 5px;  font-family: 'Playfair Display', sans-serif;
+        }
+        .cta-header-button { background: var(--primary-color); padding: 8px 18px; font-size: 13px; margin-inline-start: 20px; font-family: 'Playfair Display', sans-serif;
+         } 
+
+        /* *************** NDRYSHIMET KRYESORE NË HERO PËR PARALLAX *************** */
+
+        .hero-parallax-layout { 
+            padding-block-start: 100px; 
+            padding-block-end: 0; 
+            background: var(--bg-color-section); 
+        }
+        .hero-content-wrapper { 
+            display: flex; 
+            min-block-size: 600px; /* Rritur lartësinë për efekt më të mirë */
+            flex-direction: row; 
+            align-items: center; 
+        }
+
+        .hero-text-content { 
+            flex: 1; 
+            padding: 100px 60px 100px 0; 
+            display: flex; flex-direction: column; justify-content: center; 
+            background: var(--bg-color-section); order: 0; 
+        }
+.hero-parallax-image { 
+            flex: 1.5; 
+            max-inline-size: 60%; 
+            background-size: cover; 
+            background-position: center; 
+            min-block-size: 550px; 
+            background-image: url("fotot/Gemini_Generated_Image_1hlcwr1hlcwr1hlc.png"); 
+            box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+            order: 1; 
+            
+            /* KODI PËR PARALLAX DYNAMIC */
+            background-attachment: scroll; /* Kthehet në scroll normal */
+            background-repeat: no-repeat;
+            
+            /* Shtohet position: relative për të lejuar zhvendosjen me JS */
+            position: relative; 
+        }
+
+        .hero-text-content h1 { font-size: 48px; text-align: start; margin-block-end: 10px; font-family: 'Playfair Display', sans-serif; font-weight: 900; }
+        
+        /* Rreth Nesh */
+        .about-section { background: var(--bg-color-main); padding: 80px 0; }
+        .about-wrapper { display: flex; align-items: center; gap: 50px; margin-block-start: 50px; }
+        .about-text { flex: 1.5; padding-inline-end: 30px; text-align: start; }
+        .about-text h3 { border-block-end: 2px solid var(--border-color); padding-block-end: 10px; margin-block-start: 0;}
+        .about-image { flex: 1; min-block-size: 400px; background-image: url("https://lh3.googleusercontent.com/p/AF1QipOisfKeiMRIxfkm3SkdrfCxpZtpEo1eOLr2EMw5=s1360-w1360-h1020-rw"); background-size: cover; background-position: center; border-radius: 5px; box-shadow: var(--shadow-corporate); }
+
+        /* Grid Section */
+        .service-grid-section { background: var(--bg-color-section); padding-block-end: 120px; } 
+        .service-grid-wrapper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-block-start: 40px; text-align: center; } /* Rregulluar në 4 kolona */
+        /* Seksioni i Shërbimeve */
+.service-grid-section { 
+    background: var(--bg-color-section); 
+    padding-block-end: 120px; 
+} 
+.service-grid-wrapper { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); /* 4 KOLONA */
+    gap: 25px; 
+    margin-block-start: 40px; 
+    text-align: center; 
+}
+
+/* Stili i Kartave të Vogla */
+.service-item-card { 
+    padding: 20px 15px; 
+    border: 2px solid var(--primary-color); 
+    border-radius: 5px; 
+    background: var(--bg-color-main); 
+    transition: var(--transition-speed); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    grid-column: span 1; /* Çdo kartë zë 1 kolonë */
+}
+.service-item-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Stili i Tekstit të Zgjeruar */
+.grid-feature-text {
+    
+    grid-column: 1 / span 4; /* Fillon në kolonën 2 dhe zë 2 kolona. Lë bosh kolonën 1 dhe 4. */
+    text-align: start; 
+    background: var(--bg-color-main); 
+    padding: 30px 40px; /* Zvogëlova paddingun lart/poshtë pak */
+    border-inline-start: 5px solid var(--primary-color);
+    border-radius: 0 5px 5px 0; 
+    border: 1px solid var(--border-color); 
+    box-shadow: var(--shadow-corporate);
+}
+
+.service-item-card i { font-size: 32px; margin-block-end: 15px; } /* Rregulluar madhësinë e ikonës */
+.service-item-card h4 { margin-block-start: 5px; color: var(--primary-dark); font-weight: 700; }
+
+/* Responsive Design (Për celular) */
+@media (max-inline-size: 992px) {
+    /* ... stilet e tjera ... */
+    .service-grid-wrapper { grid-template-columns: repeat(2, 1fr); } 
+    .grid-feature-text { 
+        grid-column: span 2; /* Për celular zë 2 kolona plotësisht (pa vend bosh) */
+        order: 10; 
+    } 
+    /* ... stilet e tjera ... */
+}
+        /* Detajet */
+        .detailed-content-section { background: var(--bg-color-main); padding: 80px 0; border-block-end: none; } 
+        .content-alternating-block { 
+            display: flex; 
+            min-block-size: 400px; 
+            background: var(--bg-color-section); 
+            margin-block-end: 40px; 
+            border: 1px solid var(--border-color); 
+            box-shadow: var(--shadow-corporate); 
+        } 
+        .content-image-area, .content-text-area {
+            opacity: 0; 
+            transition: opacity 1s ease-out, transform 1.2s ease-out; 
+        }
+        .content-image-area { flex: 1.5; background-size: cover; background-position: center; min-block-size: 400px; }
+        .content-text-area { flex: 1.5; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+
+        /* KLASAT E ANIMACIONIT SLIDE-IN */
+        .slide-in-left { transform: translateX(-50px); }
+        .slide-in-right { transform: translateX(50px); }
+        
+        .content-alternating-block.visible .slide-in-left, 
+        .content-alternating-block.visible .slide-in-right {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        #content-block-1 .content-image-area { background-image: url("https://lh3.googleusercontent.com/p/AF1QipM7thpKOtJZiMuF-P1iwxV4FwmGFyqTaF649paX=s1360-w1360-h1020-rw"); }
+        #content-block-2 .content-image-area { background-image: url("https://lh3.googleusercontent.com/p/AF1QipP1VaFuTT__mJlSppCv8WNCem8HPEYWOzWt7LFs=s1360-w1360-h1020-rw"); }
+        
+        #content-block-2 { flex-direction: row-reverse; } /* Rregullon rendin e kolonave në bllokun e dytë */
+        /* Rregullojmë animacionet e bllokut të dytë që vijnë nga drejtimi i kundërt */
+        #content-block-2 .slide-in-left { transform: translateX(50px); } /* E ndryshojmë drejtimin e tekstit */
+        #content-block-2 .slide-in-right { transform: translateX(-50px); } /* E ndryshojmë drejtimin e imazhit */
+        
+        #content-block-2.visible .slide-in-left { opacity: 1; transform: translateX(0); } 
+        #content-block-2.visible .slide-in-right { opacity: 1; transform: translateX(0); }
+
+        /* Kontakt */
+        .contact-section { background: var(--bg-color-section); padding: 80px 0; }
+        .contact-content-wrapper { display: flex; align-items: stretch; margin-block-start: 50px; border: 1px solid var(--border-color); box-shadow: var(--shadow-corporate); }
+        .contact-info-area { flex: 1.5; padding: 40px; background: var(--bg-color-main); text-align: start; }
+        .contact-image-area { flex: 1; min-block-size: 400px; background-image: url("fotot/visioni.jpg"); background-size: cover; background-position: center; }
+        .contact-info-area .info-item { display: flex; align-items: center; margin-block-end: 20px; border-block-end: 1px dashed var(--border-color); padding-block-end: 15px; }
+        .contact-info-area .info-item i { font-size: 24px; color: var(--primary-color); margin-inline-end: 15px; inline-size: 30px; text-align: center; }
+        .contact-buttons-wrapper { margin-block-start: 30px; display: flex; gap: 15px; }
+
+        /* Footer */
+        footer { background: rgb(48, 48, 48); padding: 50px 0 25px; color: #ccc; font-size: 14px; border-block-start: 5px solid var(--primary-color); }
+        .footer-content { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; padding-block-end: 30px; }
+        .footer-col { flex: 1; min-inline-size: 250px; padding: 0 10px; }
+        .footer-col h5 { color: white; font-size: 18px; font-family: 'Montserrat', sans-serif; border-block-end: 2px solid var(--primary-color); padding-block-end: 8px; margin-block-end: 15px; inline-size: fit-content; }
+        .footer-col ul { list-style: none; padding: 0; }
+        .footer-col ul li a { color: #ccc; line-height: 2; font-weight: 300; }
+        .footer-bottom-bar { text-align: center; margin-block-start: 20px; padding-block-start: 20px; border-block-start: 1px solid #444; color: #999; }
+
+
+        /* Responsive Design */
+        @media (max-inline-size: 576px) {
+            h2 { font-size: 30px; margin-block-end: 40px; }
+            section { padding: 60px 0; }
+            .container { padding: 0 15px; }
+            .cta-button { padding: 10px 20px; font-size: 14px; }
+            .hero-text-content { padding: 30px 15px; }
+            .hero-text-content h1 { font-size: 32px; }
+            .service-grid-wrapper { grid-template-columns: 1fr; gap: 15px; }
+            .service-item-card, .grid-feature-text { grid-column: span 1; padding: 15px; }
+            .content-text-area { padding: 30px 15px; }
+            .contact-buttons-wrapper { flex-direction: column; } 
+            .contact-info-area { padding: 30px 15px; }
+            .logo .logo-img { block-size: 35px; } 
+        }
+
+        @media (max-inline-size: 992px) {
+            nav { display: none; flex-direction: column; position: fixed; inset-block-start: 0; inset-inline-end: -300px; inline-size: 250px; block-size: 100vh; background: var(--bg-color-header); padding-block-start: 80px; box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2); transition: right 0.3s ease-in-out; z-index: 999; }
+            nav.open { inset-inline-end: 0; display: flex; gap: 10px; }
+            nav a { inline-size: 100%; text-align: center; padding: 15px 0; border-block-end: 1px solid #444 !important; }
+            .hamburger { display: block; }
+            .cta-header-button { display: none; } 
+            .hero-content-wrapper, .about-wrapper, .contact-content-wrapper, .content-alternating-block { flex-direction: column; min-block-size: auto; }
+            .hero-text-content { order: 1; padding: 40px 25px; } 
+            .hero-parallax-image { max-inline-size: 100%; min-block-size: 250px; order: 0; background-attachment: scroll !important; } /* Heqim parallax ne mobile */
+            .service-grid-wrapper { grid-template-columns: repeat(2, 1fr); } 
+            .grid-feature-text { grid-column: span 2; order: 10; } 
+            .about-wrapper { gap: 30px; }
+            .about-text { padding: 0 15px; }
+            .about-image { min-block-size: 250px; }
+            .contact-content-wrapper { margin-block-start: 30px; }
+            .contact-image-area { min-block-size: 200px; order: 0; }
+            .contact-info-area { order: 1; }
+            .footer-content { flex-direction: column; text-align: center; gap: 30px;}
+            .footer-col { min-inline-size: 100%; padding: 0;}
+            .footer-col h5 { margin: 0 auto 15px; inline-size: fit-content; }
+            
+            /* Për mobile, animacionet mund të jenë thjesht fade-in */
+            .slide-in-left, .slide-in-right, 
+            #content-block-2 .slide-in-left, #content-block-2 .slide-in-right {
+                transform: translateY(20px); 
+            }
+            .content-alternating-block.visible .slide-in-left, 
+            .content-alternating-block.visible .slide-in-right {
+                transform: translateY(0);
+            }
+        }
+@media (max-width: 992px) {
+    /* 1. Rregullimi i Navigimit (Hamburger) */
+    .hamburger {
+        display: block !important;
+        position: absolute;
+        right: 20px;
+        top: 15px;
+        z-index: 1100;
+    }
+
+    nav {
+        display: none; /* Fshihet navigimi horizontal */
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background: #fff;
+        padding-top: 80px;
+        transition: 0.4s ease-in-out;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        z-index: 1000;
+    }
+
+    nav.open {
+        display: flex;
+        right: 0;
+    }
+
+    nav a {
+        color: var(--text-dark) !important;
+        padding: 15px 25px;
+        border-bottom: 1px solid #141414;
+        font-size: 18px;
+        width: 100%;
+    }
+
+    /* 2. Grid-i i Shërbimeve (2 në rresht) */
+    .service-grid-wrapper {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important; /* Kjo e bën 2x2 */
+        gap: 12px !important;
+        padding: 10px 0;
+    }
+
+    .service-item-card {
+        padding: 15px 10px !important;
+        text-align: center !important;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        background: #f9f9f9;
+        border-radius: 12px;
+        border: 1px solid #eee !important;
+    }
+
+    .service-item-card i {
+        font-size: 24px !important;
+        margin-bottom: 10px;
+    }
+
+    .service-item-card h4 {
+        font-size: 14px !important; /* Madhësi e përshtatshme për grid 2x2 */
+        line-height: 1.2;
+        margin-bottom: 5px;
+    }
+
+    .service-item-card p {
+        font-size: 11px !important;
+        line-height: 1.3;
+        display: block !important; /* Siguron që teksti shihet i gjithi */
+    }
+
+    .grid-feature-text {
+        grid-column: span 2 !important; /* Teksti i gjatë zë të dyja kolonat */
+        text-align: left !important;
+        font-size: 20px;
+    }
+
+    /* 3. Vendosja e Fotove POSHTË tekstit dhe rregullimi i shkrimit */
+    .about-wrapper, 
+    .content-alternating-block, 
+    .hero-content-wrapper {
+        display: flex !important;
+        flex-direction: column !important; 
+    }
+
+    .about-text, 
+    .content-text-area, 
+    .hero-text-content {
+        order: 2 !important; 
+        padding: 15px 0 !important;
+        text-align: left !important;
+    }
+
+    /* KJO PJESE RREGULLON SHKRIMIN QE TE JETI SI TE KARTAT */
+    .about-text p, 
+    .content-text-area p, 
+    .hero-text-content p,
+    .about-text li {
+        font-size: 14px !important; /* Madhësi e vogël dhe e pastër */
+        line-height: 1.6 !important;
+        color: #555 !important; /* Një gri e errët për lehtësi leximi */
+        margin-bottom: 10px !important;
+    }
+
+    /* Rregullimi i titujve brenda këtyre seksioneve */
+    .about-text h2, 
+    .content-text-area h3 {
+        font-size: 15px !important; /* Titujt pak më të vegjël që të përshtaten me tekstin */
+        margin-bottom: 10px !important;
+        font-weight: 700 !important;
+    }
+
+    .about-image, 
+    .content-image-area, 
+    .hero-parallax-image {
+        order: 2 !important; 
+        width: 100% !important;
+        min-height: 250px !important;
+        border-radius: 12px;
+        margin-top: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    #content-block-2 {
+        flex-direction: column !important; 
+    }
+
+    /* 4. Seksioni i Kontaktit (Hiqet Fotoja) */
+    .contact-image-area {
+        display: none !important;
+    }
+
+    .contact-content-wrapper {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    .contact-info-area {
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Rregullime të përgjithshme teksti */
+    h2 {
+        font-size: 26px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .container {
+        padding: 0 15px !important;
+    }
+    @media (max-width: 992px) {
+    /* 1. Seksionet "Rreth Nesh" dhe Blloqet e tjera */
+    .about-section, .detailed-content-section {
+        padding: 40px 15px !important; /* Hapësirë lart-poshtë që të mos ngjiten seksionet */
+    }
+
+    /* 2. Kutia e tekstit (Këtu ndodh magjia) */
+    .about-text, .content-text-area {
+        background: #ffffff; /* Sfond i pastër */
+        padding: 30px 25px !important; /* Rritja e hapësirës brenda që teksti të mos prekë bordurat */
+        border-radius: 20px; /* Rrumbullakosje e butë */
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03); /* Hije shumë e lehtë që të duket si kartë */
+        margin-bottom: 20px !important;
+        border: 1px solid #f0f0f0; /* Një vijë shumë e hollë që t'i japë formë */
+    }
+
+    /* 3. Rregullimi i shkrimit brenda kutisë */
+    .about-text p, .content-text-area p {
+        font-size: 15px !important; /* Madhësi ideale për lexim */
+        line-height: 1.8 !important; /* Hapësirë mes rreshtave që të mos duken të ngjeshur */
+        color: #444 !important;
+        margin-bottom: 15px !important;
+        text-align: left;
+    }
+
+    /* 4. Titujt brenda kutisë */
+    .about-text h2, .content-text-area h3 {
+        font-size: 24px !important;
+        margin-bottom: 15px !important;
+        color: var(--primary-color);
+        line-height: 1.3;
+    }
+
+    /* 5. Fotot poshtë kutisë së tekstit */
+    .about-image, .content-image-area {
+        width: 100% !important;
+        height: 300px !important; /* Pak më e gjatë që të duket bukur */
+        border-radius: 20px !important;
+        object-fit: cover;
+        margin-top: 10px;
+    }
+}
+
+
+    @media (max-width: 992px) {
+    /* 1. Seksioni i Kontaktit - Sfond i pastër pa kutia të rënda */
+    .contact-section {
+        padding: 60px 20px !important;
+        background-color: #ffffff !important;
+    }
+
+    .contact-section h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 22px !important;
+        letter-spacing: 1px;
+        margin-bottom: 40px !important;
+        text-transform: uppercase;
+        color: #1a1a1a;
+    }
+
+    /* 2. Rreshtimi i elementeve - Super i thjeshtë */
+    .contact-content-wrapper {
+        display: block !important;
+    }
+
+    .contact-info-area {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 30px !important; /* Hapësirë e madhe mes rreshtave që të marrë frymë */
+    }
+
+    .contact-item {
+        display: flex !important;
+        flex-direction: column !important; /* Ikona lart, teksti poshtë */
+        align-items: center !important;
+        justify-content: center;
+        text-align: center;
+        background: transparent !important; /* Heqim kutitë */
+        border: none !important;
+        padding: 0 !important;
+    }
+
+    /* 3. Ikonat si pika fokale */
+    .contact-item i {
+        font-size: 20px !important;
+        color: var(--primary-color);
+        margin-bottom: 10px;
+        opacity: 0.8;
+    }
+
+    /* 4. Teksti - I hollë dhe elegant */
+    .contact-item span, 
+    .contact-item a {
+        font-size: 13px !important; /* Shkrim i vogël si te revistat */
+        color: #666 !important;
+        font-weight: 400 !important;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        max-width: 80%;
+        line-height: 1.5;
+    }
+
+    /* 5. Butoni i fundit (p.sh. Shkruaj në WhatsApp) */
+    .contact-btn {
+        background: var(--primary-color) !important;
+        color: white !important;
+        border-radius: 50px !important; /* Buton i rrumbullakët */
+        padding: 12px 30px !important;
+        font-size: 13px !important;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-top: 20px;
+        box-shadow: 0 10px 20px rgba(139, 0, 0, 0.2);
+        display: inline-block;
+        width: auto !important;
+    }
+}
+@media (max-width: 992px) {
+    /* Butoni Hamburger */
+    .hamburger {
+        display: block !important;
+        font-size: 24px;
+        color: white; /* Ngjyra kur është mbyllur */
+        z-index: 2500;
+        transition: all 0.3s ease;
+    }
+
+    /* Kur menuja është e hapur, bëje Hamburgerin një X të kuq */
+    nav.open ~ .hamburger i, 
+    .hamburger i.fa-times {
+        color: #880f0f !important; /* X i kuq flakë */
+        font-size: 28px;
+    }
+
+    /* Menuja Overlay - Më kompakte */
+    nav {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.97); 
+        backdrop-filter: blur(10px);
+        z-index: 2000;
+        
+        /* Animacioni */
+        clip-path: circle(0% at 100% 0%);
+        transition: clip-path 0.4s ease-in-out;
+        pointer-events: none;
+    }
+
+    nav.open {
+        clip-path: circle(150% at 100% 0%);
+        pointer-events: all;
+    }
+
+    /* Linket - Më të vogla dhe më elegante */
+    nav a {
+        font-family: 'Playfair Display', serif;
+        font-size: 20px !important; /* Ula madhësinë */
+        font-weight: 600 !important;
+        color: #333 !important;
+        margin: 10px 0;
+        padding: 10px 40px;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(0,0,0,0.05) !important; /* Vijë shumë e lehtë poshtë */
+        width: 60%; /* Nuk zë gjithë gjerësinë, duket më kompakte */
+        text-align: center;
+        opacity: 0;
+        transform: translateY(15px);
+        transition: 0.3s ease;
+    }
+
+    nav.open a {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Vonesat e animacionit */
+    nav a:nth-child(1) { transition-delay: 0.1s; }
+    nav a:nth-child(2) { transition-delay: 0.2s; }
+    nav a:nth-child(3) { transition-delay: 0.3s; }
+    nav a:nth-child(4) { transition-delay: 0.4s; }
+
+    /* Logoja e vogël poshtë menusë */
+    nav::after {
+        content: 'Vision Printing';
+        position: absolute;
+        bottom: 40px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #bbb;
+    }
+}
+ 
+.hero-parallax-image {
+    width: 100% !important;
+    height: 450px !important; /* Lartësia në desktop */
+    display: block !important;
+    
+    /* Sigurohemi që fotoja të mbulojë gjithë hapësirën */
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    
+    /* Kjo lejon që fotoja të lëvizë për parallax */
+    background-attachment: scroll !important; 
+    
+    border-radius: 16px;
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 992px) {
+    /* 1. Heqim hapësirën anash të të gjithë seksionit që fotoja të dalë "Full" */
+    .hero-parallax-layout {
+        padding: 60px 0 20px 0 !important; /* 0 anash */
+        overflow-x: hidden;
+    }
+
+    /* 2. Rregullojmë tekstin që të ketë hapësirë (sepse hoqëm paddingun e seksionit) */
+    .hero-text-content {
+        padding: 0 20px 20px 20px !important;
+    }
+
+    /* 3. Fotoja Full-Width dhe e Gjatë */
+    .hero-parallax-image {
+        display: block !important;
+        width: 100% !important; /* Zë 100% të gjerësisë së ekranit */
+        height: 500px !important; /* E gjatë fiks siç e kërkove */
+        
+        border-radius: 0 !important; /* Heqim këndet që të duket Full anash */
+        margin: 0 !important;
+        
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-attachment: scroll !important;
+        
+        /* Sigurohemi që fotoja të mos ketë kufizime gjerësie */
+        max-width: none !important;
+    }
+}
+ }
+@media (max-width: 992px) {
+    /* 1. E bëjmë kartën e fundit të zërë gjithë gjerësinë (pavarsisht grid-it) */
+    .service-grid .service-card:last-child {
+        grid-column: 1 / -1 !important; /* E detyron të shtrihet në të dyja kolonat */
+        background: var(--primary-dark) !important; /* Mund t'i japësh një ngjyrë tjetër që të dallohet */
+        color: white !important;
+        padding: 40px 25px !important;
+        text-align: center !important;
+        margin-top: 10px;
+        min-height: auto !important;
+        border: none !important;
+    }
+
+    /* 2. Titulli brenda kësaj karte */
+    .service-grid .service-card:last-child h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 28px !important; /* Titull i madh dhe i dukshëm */
+        color: white !important;
+        margin-bottom: 15px !important;
+    }
+
+    /* 3. Teksti brenda kësaj karte - I MADH dhe i qartë */
+    .service-grid .service-card:last-child p {
+        font-size: 17px !important; /* Madhësi superiore ndaj kartave të tjera */
+        line-height: 1.6 !important;
+        color: rgba(255, 255, 255, 0.9) !important;
+        font-weight: 400 !important;
+        margin: 0 auto !important;
+        max-width: 100% !important;
+    }
+
+    /* 4. Hiqim ikonën nëse kjo kartë ka një të tillë, për ta lënë fokusin te teksti */
+    .service-grid .service-card:last-child i {
+        font-size: 35px !important;
+        margin-bottom: 20px;
+        display: block;
+        color: #ffb4b4; /* Një version i zbehtë i së kuqes */
+    }
+}
+@media (max-width: 992px) {
+    /* 1. E bëjmë kartën të zërë 100% të gjerësisë */
+    .service-item-card.grid-feature-text {
+        grid-column: 1 / -1 !important; /* Detyron shtrirjen full-width */
+        background: #ffffff !important;
+        padding: 35px 25px !important;
+        border-radius: 20px !important;
+        border: 1px solid #eee !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05) !important;
+        margin-top: 15px !important;
+    }
+
+    /* 2. Titulli - Më i madh dhe i qartë */
+    .grid-feature-text h4 {
+        font-size: 26px !important; /* Rritja e titullit */
+        font-family: 'Playfair Display', serif;
+        margin-bottom: 20px !important;
+        padding-bottom: 15px !important;
+        border-bottom: 2px solid var(--primary-color) !important; /* Vija bëhet më e dukshme */
+        display: inline-block; /* Vija ndjek vetëm gjatësinë e tekstit */
+    }
+
+    /* 3. Paragrafi - I gjatë dhe i lexueshëm */
+    .grid-feature-text p {
+        font-size: 14px !important; /* Madhësi më e madhe se kartat e tjera */
+        line-height: 1.8 !important; /* Më shumë hapësirë mes rreshtave */
+        color: #444 !important; /* Gri e errët për kontrast më të mirë */
+        text-align: left !important;
+        font-weight: 400 !important;
+    }
+}
+@media (max-width: 992px) {
+    /* 1. Titulli kryesor i seksionit Detailed (nëse është vishnje) */
+    .detailed-content-section h2 {
+        font-size: 22px !important; /* Nga 32px e ulim në 22px */
+        color: var(--primary-color) !important;
+        margin-bottom: 15px !important;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* 2. Nëntitujt (H3 ose H4) që janë vishnje brenda këtij seksioni */
+    .detailed-content-section h3, 
+    .detailed-content-section h4,
+    .grid-feature-text h4 {
+        font-size: 18px !important; /* Madhësi më kompakte për nëntitujt */
+        color: var(--primary-color) !important;
+        margin-bottom: 12px !important;
+        font-weight: 700 !important;
+        border-bottom-width: 1px !important; /* Vija bëhet më e hollë */
+        padding-bottom: 8px !important;
+    }
+
+    /* 3. Sigurohemi që teksti poshtë tyre të rrijë afër */
+    .detailed-content-section p {
+        font-size: 15px !important; /* Teksti i thjeshtë rregullohet në raport me titullin */
+        line-height: 1.6 !important;
+    }
+}
+.logo-slider {
+    width: 100%;
+    height: 300px;
+    padding: 30px 0;
+    background: white;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.logo-slide-track {
+    display: flex;
+    width: calc(100px * 10); /* Llogaria: gjerësia e logos * numrin total të fotove */
+    animation: scroll 20s linear infinite;
+}
+
+.slide {
+    width: 650px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 40px;
+}
+
+.slide img {
+    height: 300px; /* Mund ta rritësh pak që të duken më mirë ngjyrat */
+    width: auto;
+    filter: none !important; /* Heqim efektin Black & White */
+    opacity: 1 !important;   /* I bëjmë plotësisht të dukshme */
+    transition: transform 0.4s ease;
+}
+
+/* Opsionale: Një efekt i vogël kur i prek me miun */
+.slide img:hover {
+    transform: scale(1.1); /* Zmadhohet pak kur e prekim */
+}
+
+/* Animacioni */
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-250px * 5)); } /* Gjysma e numrit total të fotove */
+}
+
+@media (max-width: 992px) {
+    .logo-slider {
+        height: 240px; /* Rritet lartësia e gjithë shiritit */
+        padding: 30px 0;
+    }
+
+    .slide {
+        width: 250px; /* Rritet gjerësia e hapësirës për çdo logo */
+        height: 100px;
+        padding: 0 25px;
+    }
+
+    .slide img {
+        height: 200px !important; /* Këtu rritet madhësia e ikonës */
+        width: auto !important;
+        object-fit: contain;
+    }
+
+    .logo-slide-track {
+        /* LLOGARIA: 280px (gjerësia e slide) * 10 (numri total i fotove) */
+        width: calc(280px * 10) !important; 
+        animation: scroll-mobile 18s linear infinite !important;
+    }
+
+    @keyframes scroll-mobile {
+        0% { transform: translateX(0); }
+        /* LLOGARIA: Duhet të jetë fiks gjysma e width-it total: -(280px * 5) */
+        100% { transform: translateX(-1400px); } 
+    }
+}
+/* Dropdown Styles */
+                        .dropdown {
+                          position: relative; /* Needed to position the dropdown menu */
+                          display: inline-block; /* Keeps it in line with other nav items */
+                          font-family: Playfair Display;
+                          font-style: upercase;
+                        }
+
+                        .dropdown-menu {
+                          display: none; /* Initially hide the dropdown */
+                          position: absolute; /* Position relative to the .dropdown */
+                          background-color: white;
+                          min-inline-size: 180px; /* Adjust width as needed */
+                          box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+                          z-index: 1; /* Ensure it's on top */
+                          inset-block-start: 100%; /* Position it below the "About Us" text */
+                          inset-inline-start: 0; /* Align to the left of "About Us" */
+                          border-radius: 8px; /* Optional: rounded corners */
+                          padding: 8px 0; /* Optional: add some padding inside */
+                        }
+
+                        .dropdown:hover .dropdown-menu {
+                          display: block; /* Show the menu on hover */
+                        }
+
+                        .dropdown-menu a {
+                          color: #333; /* Dark text color */
+                          padding: 12px 16px;
+                          text-decoration: none;
+                          display: block; /* Make each link a block */
+                          transition: background-color 0.3s ease;
+                        }
+
+                        .dropdown-menu a:hover {
+                          background-color: #f8f0e3; /* Light beige hover */
+                        }
+@media (max-width: 992px) {
+    /* 1. Prindi (Dropdown) - Sigurohemi që mos të bllokojë ekranin */
+    .dropdown {
+        position: static !important; /* E heqim nga pozicioni relativ */
+    }
+
+    /* 2. Menuja Ekzistuese - E kthejmë në Panel Anësor (Jumbo Style) */
+    .dropdown-menu {
+        display: block !important; /* E mbajmë në DOM */
+        position: fixed !important; /* E heqim nga rrjedha normale */
+        top: 0 !important;
+        left: -100% !important; /* E fshehim majtas */
+        width: 80% !important; /* Sa fotoja e Jumbo-s */
+        height: 100vh !important;
+        background-color: #fdfaf5 !important; /* Ngjyra kremi */
+        z-index: 99999 !important;
+        transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        padding: 60px 20px 20px 20px !important; /* Hapësirë lart për butonin mbyllës */
+        box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+        border: none !important;
+        overflow-y: auto;
+    }
+
+    /* 3. Kur klikon titullin "Shërbimet", menuja vjen nga e majta */
+    /* Shënim: Kjo funksionon nese klasi 'show' shtohet nga skripti yt ekzistues */
+    .dropdown:hover .dropdown-menu,
+    .dropdown-menu.show {
+        left: 0 !important;
+    }
+
+    /* 4. Stilimi i linkeve brenda që të duken fiks si te fotoja */
+    .dropdown-menu a {
+        font-family: 'Playfair Display', serif !important;
+        font-size: 15px !important; /* Madhësi e vogël elegante */
+        color: #333 !important;
+        padding: 15px 0 !important;
+        border-bottom: 1px solid rgba(0,0,0,0.05) !important;
+        text-align: left !important;
+        text-transform: none !important;
+        display: block !important;
+    }
+
+    /* 5. Opsionale: Një "pseudo-element" si titull sipër listës */
+    .dropdown-menu::before {
+        content: "‹ Shërbimet";
+        display: block;
+        font-weight: bold;
+        font-size: 18px;
+        color: #b30000;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+    }
+}
+/* --- SEKSIONI I PËRGJITHSHËM --- */
+.detailed-services-section {
+    padding: 100px 0;
+    background-color: #fff;
+}
+
+/* --- DESKTOP (Mbi 993px) --- */
+@media (min-width: 993px) {
+    .mini-horizontal-card {
+        display: flex;
+        align-items: center;
+        justify-content: center; /* I mban elementet më pranë qendrës */
+        margin-bottom: 120px;
+        gap: 60px;
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    .mini-horizontal-card:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+
+    /* Teksti më i mbledhur dhe elegant */
+    .mini-card-text {
+        flex: 0 0 350px; /* I japim një gjerësi fikse që të mos hapet shumë */
+    }
+
+    .mini-card-text h4 {
+        font-size: 28px;
+        font-family: 'Playfair Display', serif;
+        margin-bottom: 15px;
+        color: #111;
+        letter-spacing: 1px;
+    }
+
+    .mini-card-text p {
+        font-size: 16px;
+        color: #666;
+        line-height: 1.6;
+    }
+
+    /* Fotot: Jo më si "pllaka" të mëdha */
+    .mini-card-images {
+        flex: 0 0 auto;
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .mini-card-images img {
+        width: 240px; /* Madhësi më elegante */
+        height: 360px; /* Raport vertikal i balancuar */
+        object-fit: contain; /* E TREGON TË GJITHË FOTON pa e prerë */
+        background: #f9f9f9; /* Një sfond i lehtë nëse fotoja s'e mbush kutinë */
+        padding: 5px;
+        transition: transform 0.4s ease;
+    }
+
+    /* Fotoja e dytë pak më e vogël për dinamikë */
+    .secondary-img {
+        width: 200px !important;
+        height: 300px !important;
+        margin-top: 40px;
+    }
+
+    .mini-horizontal-card:hover img {
+        transform: translateY(-5px);
+    }
+}
+
+/* --- MOBILE (Deri në 992px) --- */
+@media (max-width: 992px) {
+    .mini-horizontal-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* I vë të gjitha në qendër */
+        text-align: center;  /* Teksti në qendër */
+        margin-bottom: 60px;
+        padding: 0 20px;
+    }
+
+    .mini-card-text {
+        margin-bottom: 25px;
+    }
+
+    .mini-card-images {
+        display: flex;
+        justify-content: center; /* Fotoja në mes */
+        align-items: center;
+        width: 100%;
+        gap: 15px;
+    }
+
+    .mini-card-images img {
+        width: 180px; /* Madhësi e përshtatshme për telefon */
+        height: auto; /* Ruhet proporcioni */
+        max-height: 300px;
+        object-fit: contain;
+    }
+
+    /* Në mobile i heqim zhvendosjet e forta që të rrinë rresht */
+    .secondary-img {
+        margin-top: 0 !important;
+        width: 140px !important;
+    }
+}
+/* --- SEKSIONI I PËRGJITHSHËM --- */
+.detailed-services-section {
+    padding: 100px 0;
+    background-color: #fff;
+}
+
+/* --- DESKTOP (Mbi 993px) --- */
+@media (min-width: 993px) {
+    .mini-horizontal-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 150px; /* E shtojmë pak hapësirën mes tyre */
+        gap: 80px;
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .mini-horizontal-card:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+
+    /* Teksti më i madh dhe i hapur */
+    .mini-card-text {
+        flex: 0 0 450px; /* E rritim pak gjerësinë e bllokut të tekstit */
+    }
+
+    .mini-card-text h4 {
+        font-family: 'Playfair Display', serif;
+        font-size: 34px; /* Titulli më i madh */
+        color: #800020;  /* NGJYRA VISHNJE */
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+        font-weight: 700;
+    }
+
+    .mini-card-text p {
+        font-size: 20px; /* Paragrafi më i madh për lexim më të qartë */
+        color: #444;
+        line-height: 1.7;
+        font-weight: 300;
+    }
+
+    /* Fotot Elegante */
+    .mini-card-images {
+        flex: 0 0 auto;
+        display: flex;
+        gap: 30px;
+    }
+
+    .mini-card-images img {
+        width: 260px; 
+        height: 390px; 
+        object-fit: contain; 
+        background: transparent;
+        transition: transform 0.5s ease;
+    }
+
+    .secondary-img {
+        width: 210px !important;
+        height: 320px !important;
+        margin-top: 50px;
+    }
+
+    .mini-horizontal-card:hover img {
+        transform: scale(1.05);
+    }
+}
+
+/* --- MOBILE (Deri në 992px) --- */
+@media (max-width: 992px) {
+    .mini-horizontal-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 80px;
+        padding: 0 20px;
+    }
+
+    .mini-card-text h4 {
+        font-size: 26px !important; /* Më i madh edhe në mobile */
+        color: #800020 !important; /* VISHNJE */
+        margin-bottom: 15px;
+    }
+
+    .mini-card-text p {
+        font-size: 18px !important;
+        line-height: 1.6;
+    }
+
+    .mini-card-images {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .mini-card-images img {
+        width: 160px;
+        height: auto;
+        max-height: 250px;
+        object-fit: contain;
+    }
+
+    .secondary-img {
+        margin-top: 0 !important;
+        width: 130px !important;
+    }
+}
+
+@media (max-width: 992px) {
+    /* 1. Zvogëlojmë lartësinë e header-it */
+    .header-content-wrapper {
+        padding: 2px 15px !important; /* Heqim hapësirën lart-poshtë */
+        min-height: 70px !important;  /* Forcojmë një lartësi më të vogël */
+    }
+
+    /* 2. Zvogëlojmë logon që të mos e shtyjë header-in poshtë */
+    .logo .logo-img {
+        height: 50px !important; /* Nga 75px e bëjmë 40px në mobile */
+        width: auto;
+    }
+
+    /* 3. Zvogëlojmë tekstin "Vision Printing" pranë logos */
+    .logo span {
+        font-size: 19px !important;
+    }
+
+    /* 4. Ul pak butonin Hamburger që të rrijë në qendër të rreshtit të ri të hollë */
+    .hamburger {
+        top: 10px !important;
+        font-size: 24px !important;
+    }
+
+    /* 5. (E rëndësishme) I japim pak më shumë hapësirë seksionit poshtë header-it 
+       që fjalia të mos fshihet poshtë shiritit të zi */
+    .hero-parallax-layout {
+        padding-top: 70px !important; 
+    } 
+}
+/* Kjo do të detyrojë menunë dhe titujt të qëndrojnë me shkronja të mëdha */
+nav a, 
+.logo span, 
+h2, 
+h3, 
+footer h3 { 
+    text-transform: uppercase !important; 
+}
+/* --- STILI I PLOTË PËR FOOTER --- */
+
+footer {
+    background-color: #222222; /* Sigurohu që backgroundi është i errët */
+    color: #ffffff !important;
+    padding: 60px 0 20px 0;
+}
+
+/* Titujt e kolonave (p.sh. NAVIGATION, CONTACT) */
+footer h3 {
+    color: #ffffff !important;
+    text-transform: uppercase !important;
+    font-family: 'Montserrat', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block; /* Që vija të jetë sa teksti */
+    letter-spacing: 1px;
+}
+
+/* Vija e kuqe poshtë titujve */
+footer h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px; /* Pozicioni poshtë tekstit */
+    width: 40px;  /* Gjatësia e vijës */
+    height: 2px;  /* Trashësia e vijës */
+    background-color: var(--primary-color) !important;
+}
+
+/* Linket në footer (Title, About Us, etj.) */
+footer a {
+    color: #ffffff !important;
+    text-transform: uppercase !important;
+    font-size: 13px;
+    display: block;
+    margin-bottom: 10px;
+    transition: 0.3s;
+    opacity: 0.8;
+    text-decoration: none !important;
+}
+
+footer a:hover {
+    color: var(--primary-color) !important;
+    opacity: 1;
+    padding-left: 5px; /* Një efekt i vogël lëvizjeje */
+}
+
+/* Tekstet e thjeshta dhe informacionet e kontaktit */
+footer p, footer span, footer li {
+    color: #ffffff !important;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Ikonat (p.sh. telefoni, zarfi) */
+footer i {
+    color: var(--primary-color) !important; /* Ikonat i lëmë të kuqe për stil */
+    margin-right: 10px;
+}
+/* Unifikimi i Fontit për të gjithë titujt e footer-it */
+footer h3, 
+.footer-section h3,
+.footer-section h4 { 
+    font-family: 'Montserrat', serif !important; /* Fonti që përdor te Vision Printing */
+    font-weight: 700 !important;
+    font-size: 18px !important; /* Mund ta rritësh në 20px nëse e do më të madh */
+    color: #ffffff !important;
+    text-transform: uppercase !important;
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block;
+    letter-spacing: 1px;
+}
+
+/* Sigurohemi që vija e kuqe të jetë poshtë çdo titulli njëlloj */
+footer h3::after, 
+.footer-section h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 45px;
+    height: 3px;
+    background-color: var(--primary-color) !important;
+}
+
+/* Rregullimi i listës poshtë titullit nAVIGATION */
+.footer-section a {
+    font-family: 'Montserrat', serif !important; /* E bëjmë edhe menunë me të njëjtin font */
+    font-weight: 400;
+    font-size: 14px !important;
+    color: #ffffff !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    display: block;
+    margin-bottom: 12px;
+    opacity: 0.8;
+}
+    </style>
+</head>
+<body>
+<header>
+
+    <div class="header-content-wrapper">
+
+    <div class="logo">
+
+        <a href="#hero">
+
+            <img src="fotot/Picture1.png" alt="Vision Printing Logo" class="logo-img" >
+
+            <span>VISION PRINTING</span>
+
+        </a>
+
+    </div>
+
+   
+
+       
+
+        <div class="hamburger" id="hamburger-menu">
+
+            <i class="fas fa-bars"></i>
+
+        </div>
+
+       
+
+        <nav id="main-nav">
+
+            <a href="#hero" class="active">KREU</a>
+
+            <a href="#about">RRETH NESH</a>
+
+           
+
+          <div class="dropdown">
+
+        <a href="#services">SHËRBIMET</a>
+
+      <div class="dropdown-menu">
+
+    <a href="#shtyp-libra">Shtypja e Librave</a>
+
+    <a href="#botime-periodike">Botime Periodike</a>
+
+    <a href="#materiale-reklamuese">Materiale Reklamuese</a>
+
+    <a href="#kataloge-axhenda">Katalogë & Axhenda</a>
+
+    <a href="#ambalazhime-etiketa">Ambalazhime & Etiketa</a>
+
+    <a href="#blloqe-shenimesh">Blloqe Shënimesh</a>
+
+    <a href="#dizajn-grafik">Dizajn Grafik</a>
+
+</div>
+
+</div>  
+
+      <a href="#contact">KONTAKTO</a>
+
+        </nav>
+
+    <div>
+
+    </div>    
+
+</div>
+
+</header>
+    <section class="hero-parallax-layout" id="hero">
+        <div class="container">
+            <div class="hero-content-wrapper">
+                
+                <div class="hero-text-content">
+                    <p class="service-pre-title" style="color: var(--text-muted); font-weight: 500;">SHTYPSHKRONJA JUAJ E BESUESHME</p>
+                    <h1>VISION PRINTING<br></h1>
+                    <p style="margin-block-end: 30px; max-inline-size: 450px; color: var(--text-dark); text-align: start;">
+                        Vision Printing është shtypshkronja që ju ofron cilësi, korrektësi dhe çmime konkuruese. Besimi juaj është misioni ynë.
+                    </p>
+                    <a href="#about" class="cta-button" style="inline-size: fit-content;">MËSO MË SHUMË PËR NE</a>
+                </div>
+                
+                <div class="hero-parallax-image"></div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 style="text-align: center;">Rreth <span>Nesh</span></h2>
+            
+            <div class="about-wrapper">
+                <div class="about-text">
+                    <h3 style="text-align: start;">Pse Vision Printing?</h3>
+                    <p>
+                       Misioni i Vision Printing është të transformojë idetë në përvoja vizuale të jashtëzakonshme
+përmes printimit. Ne besojmë se çdo detaj ka rëndësi dhe angazhohemi të ofrojmë standardet
+më të larta të cilësisë, duke fuqizuar bizneset dhe individët të komunikojnë me ndikim,
+elegancë dhe autenticitet.
+                    </p>
+                    <p>
+                        Printim të cilësisë më të lartë.
+Zgjidhje printimi digjital dhe offset me cilësi maksimale.
+Formate të Mëdha
+Postera dhe banera të dizenjuara për të tërhequr vëmendjen dhe për të lënë përshtypje.
+Shërbim të Shpejtë dhe Fleksibël
+Efiçencë dhe përkushtim për të përmbushur afatet më kërkuese, pa komprometuar cilësinë.
+                    </p>
+                    <a href="#paralla-items" class="cta-button btn-secondary">SHIKO SHËRBIMET TONA</a>
+                </div>
+                <div class="about-image"></div>
+            </div>
+        </div>
+    </section>
+    <section class="logo-slider">
+    <div class="logo-slide-track">
+        <div class="slide"><img src="fotot/liber kapak i fort.jpg" alt="Partner 1"></div>
+        <div class="slide"><img src="fotot/blloku.jpg" alt="Partner 2"></div>
+        <div class="slide"><img src="fotot/fletpalosje.jpg" alt="Partner 3"></div>
+        <div class="slide"><img src="fotot/blloki.jpg" alt="Partner 4"></div>
+        <div class="slide"><img src="fotot/kartvizita.jpg" alt="Partner 5"></div>
+        
+        <div class="slide"><img src="fotot/letra mjeksie.jpg" alt="Partner 1"></div>
+        <div class="slide"><img src="fotot/reklame.jpg" alt="Partner 2"></div>
+        <div class="slide"><img src="fotot/revista.jpg" alt="Partner 3"></div>
+        <div class="slide"><img src="fotot/letrat.jpg" alt="Partner 4"></div>
+        <div class="slide"><img src="fotot/book.jpeg" alt="Partner 5"></div>
+    </div>
+</section>
+
+  
+
+       <section class="detailed-services-section" id="services">
+    <div class="container">
+        <h2 class="main-services-title">SHËRBIMET <span>TONA</span></h2>
+
+        <div class="mini-horizontal-card" id="shtyp-libra">
+            <div class="mini-card-text">
+                <h4>Shtypja e Librave</h4>
+                <p>Botime cilësore me kapak të fortë dhe të butë për çdo lloj vepre.</p>
+            </div>
+             
+            <div class="mini-card-images">
+                <img src="fotot/liber kapak i fort.jpg" alt="Libra 1">
+               
+            </div>
+         </div>
+
+        <div class="mini-horizontal-card" id="botime-periodike">
+            <div class="mini-card-text">
+                <h4>Botime Periodike</h4>
+                <p>Revista dhe gazeta me cilësi të lartë shtypi dhe afate të shpejta.</p>
+            </div>
+            <div class="mini-card-images single-image">
+                <img src="fotot/revista.jpg" alt="Revista">
+            </div>
+        </div>
+
+        <div class="mini-horizontal-card" id="materiale-reklamuese">
+            <div class="mini-card-text">
+                <h4>Materiale Reklamuese</h4>
+                <p>Broshura, fletëpalosje dhe postera që tërheqin vëmendjen.</p>
+            </div>
+            <div class="mini-card-images">
+                <img src="fotot/fletpalosje.jpg" alt="Reklama 1">
+               
+            </div>
+        </div>
+
+        <div class="mini-horizontal-card" id="kataloge-axhenda">
+            <div class="mini-card-text">
+                <h4>Katalogë & Axhenda</h4>
+                <p>Katalogë produktesh dhe dosje profesionale të personalizuara.</p>
+            </div>
+            <div class="mini-card-images single-image">
+                <img src="fotot/dosje.jpg" alt="Katalog">
+            </div>
+        </div>
+
+        <div class="mini-horizontal-card" id="kataloge-axhenda">
+            <div class="mini-card-text">
+                <h4>Receta Mjeksore</h4>
+                <p>Katalogë produktesh dhe dosje profesionale të personalizuara.</p>
+            </div>
+            <div class="mini-card-images single-image">
+                <img src="fotot/letra mjeksie.jpg" alt="Katalog">
+            </div>
+        </div>
+        <div class="mini-horizontal-card" id="ambalazhime-etiketa">
+            <div class="mini-card-text">
+                <h4>Ambalazhime & Etiketa</h4>
+                <p>Etiketa dhe ambalazhe të të gjitha përmasave dhe llojeve.</p>
+            </div>
+            <div class="mini-card-images single-image">
+                <img src="fotot/etiketa.jpg" alt="Etiketa">
+            </div>
+        </div>
+
+        <div class="mini-horizontal-card" id="blloqe-shenimesh">
+            <div class="mini-card-text">
+                <h4>Blloqe Shënimesh</h4>
+                <p>Blloqe shënimesh me logo për dhurata promocionale.</p>
+            </div>
+            <div class="mini-card-images">
+                <img src="fotot/blloku.jpg" alt="Blloqe 1">
+              
+            </div>
+        </div>
+
+        <div class="mini-horizontal-card" id="dizajn-grafik">
+            <div class="mini-card-text">
+                <h4>Dizajn Grafik</h4>
+                <p>Realizim grafik profesional për çdo projekt tuajin.</p>
+            </div>
+            <div class="mini-card-images single-image">
+                <img src="fotot/reklame 2.jpg" alt="Dizajn">
+            </div>
+        </div>
+
+    </div>
+</section>
+    
+    <section class="detailed-content-section" id="detailed-content">
+        <div class="container">
+            <h2 style="text-align: center; margin-block-end: 60px;">TEKNOLOGJIA</h2>
+            
+            <div class="content-alternating-block" id="content-block-1">
+                <div class="content-image-area slide-in-left"></div>
+                
+                <div class="content-text-area slide-in-right">
+                    <h3 style="color: var(--primary-color); border-block-end: 2px solid var(--border-color); padding-block-end: 10px; text-align: start;">SHTYPI PROFESIONAL DHE BOTIMI I LIBRAVE</h3>
+                    <p>
+                        Ne specializohemi në shtypjen dhe botimin e librave me kapak të fortë dhe të butë si: vepra letrare, shkencore, teologjike dhe mësimore. Përveç kësaj, ne prodhojmë botime periodike si revista, gazeta dhe buletine, duke siguruar që çdo faqe të jetë e përsosur.
+                    </p>
+                    <p>
+                        Zgjedhja mes shtypit Offset dhe Digjital bëhet bazuar në volumin tuaj, duke garantuar cilësi maksimale me kosto efikase.
+                    </p>
+                    <a href="#contact" class="cta-button" style="inline-size: fit-content;">KËRKO OFERTË PËR BOTIM</a>
+                </div>
+            </div>
+            
+            <div class="content-alternating-block" id="content-block-2">
+                <div class="content-image-area slide-in-right"></div> 
+                
+                <div class="content-text-area slide-in-left"> 
+                    <h3 style="color: var(--primary-color); border-block-end: 2px solid var(--border-color); padding-block-end: 10px; text-align: start;">MARKETING DHE AMBALAZHIM KORPORATIV</h3>
+                    <p>
+                        Oferta jonë përfshin të gjithë gamën e materialeve me karakter reklamues dhe informativ: broshura, fletëpalosje, postera, kartvizita, katalogë, kalendarë, axhenda dhe ftesa.
+                    </p>
+                    <p>
+                        Gjithashtu, ofrojmë shërbime të specializuara në prodhimin e ambalazhimeve dhe etiketave të llojeve dhe përmasave të ndryshme, si dhe blloqe shënimesh të personalizuara me logo apo dizajn.
+                    </p>
+                    <a href="#contact" class="cta-button" style="inline-size: fit-content;">POROSIT MATERIALE REKLAMUESE</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 style="text-align: center;">Na Kontaktoni <span>Drejtpërdrejt</span></h2>
+            
+            <div class="contact-content-wrapper">
+                
+                <div class="contact-info-area">
+                    <h3>Të Dhënat Zyrtare</h3>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div><p style="font-weight: 500; margin: 0;">Telefon:</p><a href="tel:0697021460" style="font-size: 18px; font-weight: 700;">069 702 1460</a></div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div><p style="font-weight: 500; margin: 0;">Email:</p><a href="mailto:visionprinting.al@gmail.com">visionprinting.al@gmail.com</a></div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <p style="font-weight: 500; margin: 0;">Adresa e Detajuar:</p>
+                            <p style="margin: 5px 0 0 0;">Tiranë, lagj. “Selitë e Vogël”, Rruga Mentor Xhemali/ Rexhep Hoxha, Godina nr. 372, Blloku 1852, ish-Reparti Ushtarak</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item" style="border-block-end: none; padding-block-end: 0;">
+                        <i class="fas fa-share-alt"></i>
+                        <div>
+                            <p style="font-weight: 500; margin: 0;">Na ndiqni në rrjetet sociale:</p>
+                            <a href="https://www.instagram.com/shtypshkronjavisionprinting/" target="_blank" aria-label="Instagram" style="font-size: 24px; color: var(--text-muted); margin-inline-end: 15px;"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/visionprinting.al/" target="_blank" aria-label="Facebook" style="font-size: 24px; color: var(--text-muted);"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-buttons-wrapper">
+                        <a href="tel:0697021460" class="cta-button">Telefononi Tani <i class="fas fa-phone-alt"></i></a>
+                        <a href="mailto:visionprinting.al@gmail.com" class="cta-button btn-secondary">Dërgo Email <i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-image-area">
+                    </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                
+                <div class="footer-col">
+                    <h5>Vision Printing</h5>
+                    <p style="font-size: 15px; color: #aaa;">Shtypshkronja që garanton cilësi, korrektësi dhe çmime konkuruese në treg.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 style="text-transform: uppercase !important;">Navigimi</h3>
+                    <ul>
+                        <li><a href="#hero">Kreu</a></li>
+                        <li><a href="#about">Rreth Nesh</a></li>
+                        <li><a href="#paralla-items">Shërbimet</a></li>
+                        <li><a href="#contact">Kontakto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h5>Kontakti</h5>
+                    <p style="color: #aaa;"><i class="fas fa-phone-volume" style="color:var(--primary-color); margin-inline-end: 5px;"></i> 069 702 1460</p>
+                    <p style="color: #aaa;"><i class="fas fa-envelope" style="color:var(--primary-color); margin-inline-end: 5px;"></i> visionprinting.al@gmail.com</p>
+                    <p style="color: #aaa;"><i class="fas fa-map-marker-alt" style="color:var(--primary-color); margin-inline-end: 5px;"></i> Tiranë, Selitë e Vogël</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom-bar">
+                © 2025 Vision Printing.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Logjika e Menusë (Hamburger Menu)
+        document.getElementById('hamburger-menu').addEventListener('click', function() {
+            const nav = document.getElementById('main-nav');
+            const icon = this.querySelector('i');
+            nav.classList.toggle('open');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+            toggleBodyScroll(nav.classList.contains('open'));
+        });
+        
+        function toggleBodyScroll(isMenuOpen) {
+            if (window.innerWidth <= 992) {
+                document.body.style.overflow = isMenuOpen ? 'hidden' : 'auto';
+            }
+        }
+
+        document.querySelectorAll('#main-nav a').forEach(item => {
+            item.addEventListener('click', () => {
+                const nav = document.getElementById('main-nav');
+                if (nav.classList.contains('open')) {
+                    const hamburger = document.getElementById('hamburger-menu');
+                    nav.classList.remove('open');
+                    hamburger.querySelector('i').classList.remove('fa-times');
+                    hamburger.querySelector('i').classList.add('fa-bars');
+                    toggleBodyScroll(false);
+                }
+            })
+        });
+
+        // Funksioni për Smooth Scrolling
+    function smoothScrollTo(targetSelector) {
+        const targetElement = document.querySelector(targetSelector);
+        if (targetElement) {
+            const headerHeight = document.querySelector('header').offsetHeight;
+            window.scrollTo({
+                top: targetElement.offsetTop - headerHeight,
+                behavior: 'smooth'
+            });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                smoothScrollTo(this.getAttribute('href'));
+            });
+        });
+         }
+          }
+
+        
+
+       // Funksioni për Parallax dinamik (lëvizja më e ngadaltë)
+        function dynamicParallax() {
+            const parallaxImage = document.querySelector('.hero-parallax-image')
+            
+            // Vazhdimi i funksionit Parallax (I shtuar bazuar në kodin tuaj)
+            if (parallaxImage && window.innerWidth > 992) { 
+                const scrollPosition = window.scrollY;
+                const movementRate = 0.3;
+                parallaxImage.style.transform = 'translateY(' + scrollPosition * movementRate + 'px)';
+                requestAnimationFrame(dynamicParallax);
+            } else if (parallaxImage) {
+                parallaxImage.style.transform = 'translateY(0)'; 
+            }
+        }
+
+       // Intersection Observer për animacionet e seksioneve
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, { threshold: 0.1 }); 
+
+        document.querySelectorAll('section, .content-alternating-block').forEach(element => {
+            observer.observe(element);
+        });
+
+        if (window.innerWidth > 992) {
+            requestAnimationFrame(dynamicParallax); 
+        }
+window.addEventListener('scroll', function() {
+    // Kontrollojmë nëse jemi në mobile
+    if (window.innerWidth < 992) {
+        const parallaxImage = document.querySelector('.hero-parallax-image');
+        if (parallaxImage) {
+            let scrollPosition = window.pageYOffset;
+            // Lëvizim background-in e fotos me 20% të shpejtësisë së scroll-it
+            parallaxImage.style.backgroundPositionY = (scrollPosition * 0.2) + 'px';
+        }
+    }
+});
+
+window.addEventListener('scroll', function() {
+    const parallax = document.querySelector('.hero-parallax-image');
+    if (parallax) {
+        let scrollPosition = window.pageYOffset;
+        
+        // Për Desktop: Lëvizje më delikate
+        let speed = 0.4; 
+        
+        // Për Mobile: Mund ta rregullosh shpejtësinë që të duket më mirë
+        if (window.innerWidth < 992) {
+            speed = 0.3;
+        }
+
+        // Kjo llogarit pozicionin e fotos në varësi të scroll
+        parallax.style.backgroundPositionY = (scrollPosition * speed) + 'px';
+    }
+});
+  </script>
+</body>
+</html>
+
+
